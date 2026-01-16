@@ -1,0 +1,64 @@
+.connectors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.connector-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.connector-item:hover {
+  background: var(--bg-secondary);
+}
+
+.connector-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  color: var(--text-secondary);
+}
+
+.connector-name {
+  flex: 1;
+  font-size: 13px;
+}
+
+.connector-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  transition: all 0.2s;
+}
+
+.connector-add-btn:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.see-all-btn {
+  margin-top: 8px;
+  padding: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--accent-color);
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.see-all-btn:hover {
+  background: var(--accent-light);
+}

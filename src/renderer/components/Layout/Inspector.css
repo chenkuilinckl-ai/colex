@@ -1,0 +1,25 @@
+.inspector {
+  width: var(--inspector-width);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: var(--bg-primary);
+  overflow-y: auto;
+}
+
+.inspector-section {
+  margin-bottom: 24px;
+}
+
+.inspector-section .section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.section-hint {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-bottom: 12px;
+}

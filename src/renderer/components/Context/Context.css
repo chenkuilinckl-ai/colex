@@ -1,0 +1,61 @@
+.context-empty {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.context-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 80px;
+  height: 48px;
+  margin: 0 auto 12px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  color: var(--text-tertiary);
+}
+
+.context-hint {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.context-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.context-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.context-item.created {
+  color: var(--success-color);
+}
+
+.context-item.modified {
+  color: var(--warning-color);
+}
+
+.context-item.deleted {
+  color: var(--error-color);
+}
+
+.tool-icon {
+  font-size: 12px;
+}
+
+.context-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

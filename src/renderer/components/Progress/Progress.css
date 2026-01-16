@@ -1,0 +1,70 @@
+.progress-empty {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.dot {
+  color: var(--border-color);
+}
+
+.dot.completed {
+  color: var(--success-color);
+}
+
+.dot-line {
+  width: 20px;
+  height: 2px;
+  background: var(--border-color);
+}
+
+.progress-hint {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.progress-step.completed {
+  color: var(--success-color);
+}
+
+.progress-step.running {
+  background: var(--accent-light);
+  color: var(--accent-color);
+}
+
+.progress-step.pending {
+  color: var(--text-tertiary);
+}
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.step-label {
+  font-size: 13px;
+}
