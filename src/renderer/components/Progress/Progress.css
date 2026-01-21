@@ -5,12 +5,13 @@
 .progress-container {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+  padding: 4px 0;
 }
 
 .progress-empty {
   text-align: center;
-  padding: 16px 0;
+  padding: 28px 16px;
   color: var(--text-muted);
 }
 
@@ -73,19 +74,25 @@
 .progress-steps {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  max-height: 180px;
+  gap: 4px;
+  max-height: 300px;
   overflow-y: auto;
 }
 
 .progress-step {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 5px 0;
+  gap: 10px;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
   transition:
     opacity var(--duration-normal) var(--ease-gentle),
-    color var(--duration-fast) var(--ease-default);
+    color var(--duration-fast) var(--ease-default),
+    background var(--duration-fast) var(--ease-default);
+}
+
+.progress-step:hover {
+  background: var(--bg-secondary);
 }
 
 .progress-step.entering {
@@ -167,8 +174,8 @@
 
 .step-label {
   flex: 1;
-  font-size: 11px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--text-secondary);
 }
 
@@ -188,7 +195,7 @@
 
 /* Scrollbar */
 .progress-steps::-webkit-scrollbar {
-  width: 3px;
+  width: 4px;
 }
 
 .progress-steps::-webkit-scrollbar-track {
@@ -198,4 +205,8 @@
 .progress-steps::-webkit-scrollbar-thumb {
   background: var(--border-color);
   border-radius: 2px;
+}
+
+.progress-steps::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }

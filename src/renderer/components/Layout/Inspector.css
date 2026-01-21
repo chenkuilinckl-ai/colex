@@ -6,7 +6,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 12px 14px;
+  gap: 20px;
+  padding: 20px 18px;
   background: var(--bg-primary);
   border-left: 1px solid var(--border-color);
   overflow-y: auto;
@@ -67,9 +68,11 @@
   background: #6366f1;
 }
 
-/* Remove card styling from section content */
+/* Section spacing and styling */
 .inspector-section {
   margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .inspector-section .section-title {

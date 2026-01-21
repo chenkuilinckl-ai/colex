@@ -1,27 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { Progress } from '../Progress/Progress'
+import { Artifacts } from '../Artifacts/Artifacts'
 import { Context } from '../Context/Context'
-import { WorkspacePanel, useWorkspaceCounts } from '../Workspace/WorkspacePanel'
+import { ContainerFiles } from '../Context/ContainerFiles'
+import { Outfile } from '../Context/Outfile'
 import { CollapseButton } from '../common/CollapseButton'
 import { CollapsibleSection } from './CollapsibleSection'
 import { useLayoutStore } from '../../stores/layoutStore'
-import { useTodoStats, useToolUsage } from '../../stores/inspectorStore'
 import './Inspector.css'
 
-const MIN_WIDTH = 260
-const MAX_WIDTH = 600
-const DEFAULT_WIDTH = 300
+const MIN_WIDTH = 240
+const MAX_WIDTH = 500
+const DEFAULT_WIDTH = 260
 
 export function Inspector() {
   const { inspectorCollapsed, toggleInspector } = useLayoutStore()
   const [width, setWidth] = useState(DEFAULT_WIDTH)
   const [isResizing, setIsResizing] = useState(false)
   const inspectorRef = useRef<HTMLElement>(null)
-
-  // Get summary data
-  const todoStats = useTodoStats()
-  const workspaceCounts = useWorkspaceCounts()
-  const toolUsage = useToolUsage()
 
   // Load saved width from localStorage
   useEffect(() => {
@@ -61,19 +57,6 @@ export function Inspector() {
     }
   }, [isResizing])
 
-  // Build summary strings
-  const progressSummary = todoStats.total > 0
-    ? `${todoStats.completed}/${todoStats.total}`
-    : null
-
-  const workspaceSummary = workspaceCounts.totalCount > 0
-    ? `${workspaceCounts.totalCount} files`
-    : null
-
-  const executionSummary = toolUsage.length > 0
-    ? `${toolUsage.length} tools`
-    : null
-
   return (
     <aside
       ref={inspectorRef}
@@ -93,30 +76,29 @@ export function Inspector() {
         position="right"
       />
 
-      <CollapsibleSection
-        icon="checklist"
-        title="Progress"
-        summary={progressSummary}
-        defaultExpanded={true}
-      >
+      <CollapsibleSection icon="checklist" title="Progress" defaultExpanded={true}>
         <Progress />
       </CollapsibleSection>
 
       <CollapsibleSection
-        icon="workspaces"
-        title="Workspace"
-        summary={workspaceSummary}
+        icon="folder"
+        title="Container Files"
+        hint="Files in container workspace"
         defaultExpanded={true}
       >
-        <WorkspacePanel />
+        <ContainerFiles />
       </CollapsibleSection>
 
       <CollapsibleSection
-        icon="timeline"
-        title="Activity"
-        summary={executionSummary}
-        defaultExpanded={false}
+        icon="download_done"
+        title="Deliverables"
+        hint="Files downloaded to local outfile"
+        defaultExpanded={true}
       >
+        <Outfile />
+      </CollapsibleSection>
+
+      <CollapsibleSection icon="history" title="Activity" defaultExpanded={false}>
         <Context />
       </CollapsibleSection>
     </aside>

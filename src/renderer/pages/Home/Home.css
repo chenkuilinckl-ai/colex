@@ -1,7 +1,8 @@
 /* ============================================
-   Home Page - WiseLaw
+   Home Page - CoLex
 
-   明法知理 · 智济天下
+   CoLex · 智能法律协作平台
+   AI + 法律人，开启协作新范式
    ============================================ */
 
 .home {
@@ -83,12 +84,12 @@
   background-clip: text;
 }
 
-/* Slogan - 中国古典气息 */
+/* Slogan */
 .brand-slogan {
   font-size: 18px;
   font-weight: 500;
   color: var(--text-primary);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1em;
   margin-bottom: 8px;
 }
 
@@ -256,169 +257,198 @@
   opacity: 0.8;
 }
 
-/* Input Section - 现代简约设计 */
+/* Input Section - 黑白灰极简设计 */
 .input-section {
   position: relative;
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 24px;
-  padding: 24px;
-  transition: all var(--duration-normal) var(--ease-smooth);
-  box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.06),
-    0 1px 4px rgba(0, 0, 0, 0.04);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .input-section:focus-within {
-  border-color: #1a2b4a;
-  box-shadow:
-    0 8px 40px rgba(26, 43, 74, 0.12),
-    0 0 0 3px rgba(26, 43, 74, 0.06);
+  border-color: var(--accent-primary);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.1);
+  transform: translateY(-1px);
 }
 
 .message-input {
   width: 100%;
-  min-height: 100px;
-  padding: 8px 4px;
+  min-height: 56px;
+  max-height: 200px;
+  padding: 0;
   border: none;
   background: transparent;
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.6;
   resize: none;
   outline: none;
   color: var(--text-primary);
+  font-weight: 400;
 }
 
 .message-input::placeholder {
   color: var(--text-muted);
+  font-weight: 400;
 }
 
 .input-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-color);
 }
 
 .folder-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  color: var(--text-tertiary);
-  font-size: 13px;
+  gap: 6px;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
   font-weight: 500;
-  transition: all var(--duration-fast) var(--ease-default);
+  transition: all 0.2s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
 
 .folder-btn:hover {
-  color: #1a2b4a;
-  background: rgba(26, 43, 74, 0.06);
+  color: var(--text-primary);
 }
 
 .folder-btn .material-symbols-rounded {
-  font-size: 18px;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.folder-btn:hover .material-symbols-rounded {
+  transform: translateX(2px);
 }
 
 .right-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .model-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
-  border-radius: var(--radius-full);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  transition: all var(--duration-fast) var(--ease-default);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 .model-btn:hover {
-  border-color: var(--border-color);
-  color: var(--text-primary);
+  border-color: var(--accent-primary);
   background: var(--bg-tertiary);
+  color: var(--text-primary);
 }
 
 .model-btn .material-symbols-rounded {
   font-size: 14px;
+  color: var(--text-tertiary);
 }
 
 .submit-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 28px;
-  background: linear-gradient(135deg, #1a2b4a 0%, #2d4a7c 100%);
-  color: #ffffff;
-  border-radius: 14px;
+  padding: 10px 24px;
+  font-size: 13px;
   font-weight: 600;
-  font-size: 14px;
-  transition: all var(--duration-fast) var(--ease-default);
-  box-shadow:
-    0 4px 16px rgba(26, 43, 74, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: white;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, #6366f1 100%);
+  border: none;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.submit-btn:hover:not(:disabled)::before {
+  left: 100%;
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #0f1a2e 0%, #1a2b4a 100%);
-  box-shadow:
-    0 6px 24px rgba(26, 43, 74, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
 }
 
 .submit-btn:active:not(:disabled) {
   transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
 }
 
 .submit-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-  box-shadow: none;
+  transform: none;
 }
 
 /* Model Selector */
 .model-selector-wrapper {
   position: relative;
-  z-index: 9998;
-  isolation: isolate;
 }
 
 .model-dropdown {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  right: 0;
+  /* Position is set via inline style in React component */
   min-width: 260px;
-  max-height: 280px;
-  overflow-y: scroll;
+  max-height: 320px;
+  overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.08);
-  z-index: 9999;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
   padding: 8px;
-  pointer-events: auto;
-  isolation: isolate;
+  animation: dropdownSlideDown 0.2s ease;
+}
+
+@keyframes dropdownSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Custom scrollbar for dropdown */
 .model-dropdown::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 
 .model-dropdown::-webkit-scrollbar-track {
@@ -428,7 +458,7 @@
 
 .model-dropdown::-webkit-scrollbar-thumb {
   background: var(--border-color);
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 .model-dropdown::-webkit-scrollbar-thumb:hover {
@@ -441,13 +471,13 @@
 }
 
 .model-dropdown.empty p {
-  font-size: var(--font-size-sm);
-  color: var(--text-tertiary);
+  font-size: 13px;
+  color: var(--text-muted);
   margin-bottom: 16px;
 }
 
 .model-group {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .model-group:last-child {
@@ -456,11 +486,11 @@
 
 .model-group-header {
   padding: 8px 12px 6px;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 600;
   text-transform: uppercase;
   color: var(--text-muted);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
 }
 
 .model-option {
@@ -469,38 +499,47 @@
   justify-content: space-between;
   width: 100%;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-secondary);
   text-align: left;
-  border-radius: 10px;
-  transition: all var(--duration-fast) var(--ease-default);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
 }
 
 .model-option:hover {
   background: var(--bg-secondary);
+  border-color: var(--border-color);
   color: var(--text-primary);
 }
 
 .model-option.selected {
-  background: rgba(26, 43, 74, 0.08);
-  color: #1a2b4a;
+  background: var(--accent-light);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
   font-weight: 500;
 }
 
 .model-option .material-symbols-rounded {
   font-size: 14px;
-  color: #1a2b4a;
+  color: var(--text-tertiary);
+}
+
+.model-option.selected .material-symbols-rounded {
+  color: var(--accent-primary);
 }
 
 /* Backdrop - below dropdown */
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: 9997;
+  z-index: 9999;
+  background: transparent;
 }
 
 /* Ensure input section is above backdrop */
 .input-section {
   position: relative;
-  z-index: 9998;
 }

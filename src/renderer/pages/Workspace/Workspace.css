@@ -351,7 +351,7 @@
 /* Model selector - Refined chip style */
 .model-selector-wrapper {
   position: relative;
-  z-index: 9998;
+  z-index: 10000;
   isolation: isolate;
 }
 
@@ -381,12 +381,12 @@
 
 .model-dropdown {
   position: absolute;
-  bottom: 100%;
+  top: 100%;
   left: 0;
-  margin-bottom: 8px;
+  margin-top: 8px;
   min-width: 260px;
-  max-height: 280px;
-  overflow-y: scroll;
+  max-height: 300px;
+  overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -396,10 +396,22 @@
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.12),
     0 2px 8px rgba(0, 0, 0, 0.08);
-  z-index: 9999;
+  z-index: 10001;
   padding: 8px;
   pointer-events: auto;
   isolation: isolate;
+  animation: dropdownSlideDown 0.2s ease-out;
+}
+
+@keyframes dropdownSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Custom scrollbar for dropdown */
@@ -491,6 +503,8 @@
   position: fixed;
   inset: 0;
   z-index: 9997;
+  pointer-events: all;
+  background: transparent;
 }
 
 /* Small button */

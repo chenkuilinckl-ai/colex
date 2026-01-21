@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { useSessionStore } from '../../stores/sessionStore'
 import { useDockerStore } from '../../stores/dockerStore'
@@ -18,7 +19,9 @@ export function Home() {
   const [input, setInput] = useState('')
   const [showModelSelector, setShowModelSelector] = useState(false)
   const [scrollPosition, setScrollPosition] = useState(0)
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, right: 0 })
   const skillsContainerRef = useRef<HTMLDivElement>(null)
+  const modelBtnRef = useRef<HTMLButtonElement>(null)
 
   const { createSession } = useSessionStore()
   const {
@@ -38,6 +41,17 @@ export function Home() {
   useEffect(() => {
     loadSkills()
   }, [loadSkills])
+
+  // Calculate dropdown position when showing
+  useEffect(() => {
+    if (showModelSelector && modelBtnRef.current) {
+      const rect = modelBtnRef.current.getBoundingClientRect()
+      setDropdownPosition({
+        top: rect.bottom + 8,
+        right: window.innerWidth - rect.right
+      })
+    }
+  }, [showModelSelector])
 
   // Filter only active skills
   const activeSkills = skills.filter(skill => skill.status === 'active')
@@ -167,9 +181,9 @@ export function Home() {
             <span className="brand-co">Co</span><span className="brand-lex">Lex</span>
           </h1>
 
-          {/* Slogan - 中国古典气息 */}
-          <p className="brand-slogan">明法知理 · 智济天下</p>
-          <p className="brand-slogan-sub">以智慧之法，承社会之重</p>
+          {/* Slogan - AI 协作未来 */}
+          <p className="brand-slogan">CoLex · 智能法律协作平台</p>
+          <p className="brand-slogan-sub">AI + 法律人，开启协作新范式</p>
         </div>
 
         {/* Service Status */}
@@ -261,46 +275,13 @@ export function Home() {
               {/* Model Selector */}
               <div className="model-selector-wrapper">
                 <button
+                  ref={modelBtnRef}
                   className="model-btn"
                   onClick={() => setShowModelSelector(!showModelSelector)}
                 >
                   <span>{modelDisplayName}</span>
                   <Icon name="expand_more" size={16} />
                 </button>
-
-                {showModelSelector && providers.length > 0 && (
-                  <div className="model-dropdown">
-                    {providers.map((provider) => (
-                      <div key={provider.id} className="model-group">
-                        <div className="model-group-header">{provider.name || provider.id}</div>
-                        {provider.models?.map((model) => (
-                          <button
-                            key={model.id}
-                            className={`model-option ${selectedProviderId === provider.id && selectedModelId === model.id ? 'selected' : ''}`}
-                            onClick={() => handleSelectModel(provider.id, model.id)}
-                          >
-                            <span>{model.name || model.id}</span>
-                            {selectedProviderId === provider.id && selectedModelId === model.id && (
-                              <Icon name="check" size={14} />
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {showModelSelector && providers.length === 0 && (
-                  <div className="model-dropdown empty">
-                    <p>未连接服务或未配置 API Key</p>
-                    <button
-                      className="btn-primary small"
-                      onClick={() => navigate('/settings')}
-                    >
-                      前往设置
-                    </button>
-                  </div>
-                )}
               </div>
 
               <button
@@ -319,6 +300,60 @@ export function Home() {
       {/* Click outside to close model selector */}
       {showModelSelector && (
         <div className="backdrop" onClick={() => setShowModelSelector(false)} />
+      )}
+
+      {/* Model dropdown portal */}
+      {showModelSelector && createPortal(
+        <>
+          {providers.length > 0 && (
+            <div
+              className="model-dropdown"
+              style={{
+                position: 'fixed',
+                top: `${dropdownPosition.top}px`,
+                right: `${dropdownPosition.right}px`
+              }}
+            >
+              {providers.map((provider) => (
+                <div key={provider.id} className="model-group">
+                  <div className="model-group-header">{provider.name || provider.id}</div>
+                  {provider.models?.map((model) => (
+                    <button
+                      key={model.id}
+                      className={`model-option ${selectedProviderId === provider.id && selectedModelId === model.id ? 'selected' : ''}`}
+                      onClick={() => handleSelectModel(provider.id, model.id)}
+                    >
+                      <span>{model.name || model.id}</span>
+                      {selectedProviderId === provider.id && selectedModelId === model.id && (
+                        <Icon name="check" size={14} />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {providers.length === 0 && (
+            <div
+              className="model-dropdown empty"
+              style={{
+                position: 'fixed',
+                top: `${dropdownPosition.top}px`,
+                right: `${dropdownPosition.right}px`
+              }}
+            >
+              <p>未连接服务或未配置 API Key</p>
+              <button
+                className="btn-primary small"
+                onClick={() => navigate('/settings')}
+              >
+                前往设置
+              </button>
+            </div>
+          )}
+        </>,
+        document.body
       )}
     </div>
   )

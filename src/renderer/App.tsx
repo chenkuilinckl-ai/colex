@@ -4,10 +4,10 @@ import { Layout } from './components/Layout/Layout'
 import { Home } from './pages/Home'
 import { Workspace } from './pages/Workspace'
 import { Skills } from './pages/Skills'
-import { Agents } from './pages/Agents'
 import { Connectors } from './pages/Connectors'
 import { Settings } from './pages/Settings'
 import { PermissionRequestHandler } from './components/FolderPermission'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { useSessionStore } from './stores/sessionStore'
 import { useDockerStore } from './stores/dockerStore'
 
@@ -65,19 +65,20 @@ export function App() {
   }
 
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/workspace/:sessionId?" element={<Workspace />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/agents" element={<Agents />} />
-          <Route path="/connectors" element={<Connectors />} />
-          <Route path="/settings" element={<Settings />} />
-        </Routes>
-      </Layout>
-      {/* Global permission request handler for AI access dialogs */}
-      <PermissionRequestHandler />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <Layout>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/workspace/:sessionId?" element={<Workspace />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/connectors" element={<Connectors />} />
+            <Route path="/settings" element={<Settings />} />
+          </Routes>
+        </Layout>
+        {/* Global permission request handler for AI access dialogs */}
+        <PermissionRequestHandler />
+      </BrowserRouter>
+    </ErrorBoundary>
   )
 }

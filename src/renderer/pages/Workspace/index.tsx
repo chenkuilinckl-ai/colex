@@ -709,7 +709,8 @@ export function Workspace() {
     parts.forEach((part, index) => {
       partsByIndex.set(index, part)
       // Skip interactive tools from grouping - they need individual rendering
-      if (part.type === 'tool' && !isInteractiveToolPart(part)) {
+      // Also ensure part has required fields for ToolGroupPart
+      if (part.type === 'tool' && !isInteractiveToolPart(part) && part.tool && part.state) {
         toolParts.push(part as ToolGroupPart)
       }
     })
