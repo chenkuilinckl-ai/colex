@@ -24,17 +24,33 @@ export class EventStreamService {
     this.abortController = new AbortController()
     this.isSubscribed = true
 
-    try {
-      const stream = await this.client.event.list()
+    console.log('[EventStream] Starting subscription...')
 
-      for await (const event of stream) {
-        if (!this.isSubscribed) break
-        handler(event)
+    try {
+      // event.subscribe() returns { stream: AsyncGenerator }
+      const result = await this.client.event.subscribe()
+      console.log('[EventStream] Subscribe result:', typeof result, Object.keys(result || {}))
+
+      if (!result || !result.stream) {
+        console.error('[EventStream] No stream in result:', result)
+        return
       }
+
+      console.log('[EventStream] Starting to iterate stream...')
+
+      // Iterate over the stream property
+      for await (const event of result.stream) {
+        if (!this.isSubscribed) break
+        console.log('[EventStream] Event received:', event.type)
+        handler(event as EventListResponse)
+      }
+
+      console.log('[EventStream] Stream ended')
     } catch (error) {
+      console.error('[EventStream] Error:', error)
       if (this.isSubscribed) {
-        console.error('Event stream error:', error)
         // Attempt to reconnect after a delay
+        console.log('[EventStream] Reconnecting in 5s...')
         setTimeout(() => {
           if (this.isSubscribed) {
             this.subscribe(handler)

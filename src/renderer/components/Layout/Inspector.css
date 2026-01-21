@@ -1,25 +1,103 @@
+/* ============================================
+   Inspector Panel - WiseLaw Design System
+   ============================================ */
+
 .inspector {
-  width: var(--inspector-width);
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: 12px 14px;
   background: var(--bg-primary);
+  border-left: 1px solid var(--border-color);
   overflow-y: auto;
+  overflow-x: hidden;
+  flex-shrink: 0;
+  transition:
+    width var(--duration-smooth) var(--ease-smooth),
+    opacity var(--duration-smooth) var(--ease-smooth),
+    padding var(--duration-smooth) var(--ease-smooth);
 }
 
+/* WiseLaw 水印背景 */
+.inspector::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/wiselaw-logo.png');
+  background-repeat: repeat;
+  background-size: 100px auto;
+  background-position: center;
+  opacity: 0.012;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inspector > * {
+  position: relative;
+  z-index: 1;
+}
+
+.inspector.collapsed {
+  min-width: 48px !important;
+  width: 48px !important;
+  padding: 12px 0;
+  border-left: 1px solid var(--border-color);
+}
+
+.inspector.collapsed .inspector-section,
+.inspector.collapsed .inspector-resize-handle {
+  display: none;
+}
+
+/* Resize handle */
+.inspector-resize-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  cursor: ew-resize;
+  background: transparent;
+  z-index: 10;
+  transition: background var(--duration-fast) var(--ease-default);
+}
+
+.inspector-resize-handle:hover,
+.inspector-resize-handle:active {
+  background: #6366f1;
+}
+
+/* Remove card styling from section content */
 .inspector-section {
-  margin-bottom: 24px;
+  margin-bottom: 0;
 }
 
 .inspector-section .section-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 12px;
+  display: none; /* Using new header style */
 }
 
-.section-hint {
-  font-size: 12px;
-  color: var(--text-tertiary);
-  margin-bottom: 12px;
+/* No more card backgrounds */
+.inspector-section > div:not(.section-title):not(.section-hint) {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* Scrollbar styling */
+.inspector::-webkit-scrollbar {
+  width: 6px;
+}
+
+.inspector::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.inspector::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.inspector::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
 }

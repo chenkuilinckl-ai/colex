@@ -1,20 +1,38 @@
+/* ============================================
+   Connectors Context Panel - 極簡
+   ============================================ */
+
 .connectors-list {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+.connector-loading,
+.connector-empty {
+  padding: 16px;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
 .connector-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
-  border-radius: 6px;
-  transition: background 0.2s;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  transition: background var(--duration-fast) var(--ease-default);
 }
 
 .connector-item:hover {
   background: var(--bg-secondary);
+}
+
+.connector-item.connected .connector-icon {
+  color: var(--text-primary);
+  background: var(--accent-subtle);
 }
 
 .connector-icon {
@@ -24,41 +42,114 @@
   width: 28px;
   height: 28px;
   background: var(--bg-secondary);
-  border-radius: 6px;
-  color: var(--text-secondary);
+  border-radius: var(--radius-xs);
+  color: var(--text-tertiary);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.connector-icon .material-symbols-rounded {
+  font-size: 16px;
 }
 
 .connector-name {
   flex: 1;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* Status indicator dot */
+.connector-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.connector-status.status-running {
+  background: var(--success);
+  box-shadow: 0 0 6px var(--success);
+}
+
+.connector-status.status-starting {
+  background: var(--warning);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.connector-status.status-error {
+  background: var(--error);
+}
+
+.connector-status.status-stopped {
+  background: var(--text-muted);
+  opacity: 0.5;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Toggle button */
+.connector-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+.connector-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.connector-item.connected .connector-toggle-btn {
+  color: var(--accent);
+}
+
+/* Legacy add button (keep for compatibility) */
 .connector-add-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 24px;
   height: 24px;
-  border-radius: 4px;
-  color: var(--text-tertiary);
-  transition: all 0.2s;
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  transition: color var(--duration-fast) var(--ease-default);
 }
 
 .connector-add-btn:hover {
-  background: var(--bg-tertiary);
   color: var(--text-primary);
 }
 
 .see-all-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   margin-top: 8px;
   padding: 8px;
   text-align: center;
-  font-size: 12px;
-  color: var(--accent-color);
-  border-radius: 6px;
-  transition: background 0.2s;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition: all var(--duration-fast) var(--ease-default);
 }
 
 .see-all-btn:hover {
-  background: var(--accent-light);
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
 }

@@ -74,12 +74,10 @@ export interface Skill {
 }
 
 export type SkillCategory =
-  | 'legal'
-  | 'finance'
+  | 'file'
+  | 'coding'
   | 'writing'
-  | 'data'
-  | 'translation'
-  | 'research'
+  | 'design'
   | 'general'
 
 export interface Connector {

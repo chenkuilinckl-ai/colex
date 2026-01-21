@@ -1,4 +1,27 @@
 @import './variables.css';
+@import '@fontsource/material-symbols-rounded';
+
+/* Material Symbols */
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  color: var(--text-secondary);
+}
+
+.material-symbols-rounded.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
 
 * {
   margin: 0;
@@ -8,21 +31,24 @@
 
 html, body {
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: var(--line-height-normal);
   color: var(--text-primary);
   background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
   height: 100%;
+  padding-top: var(--titlebar-height);
 }
 
-/* Scrollbar */
+/* Scrollbar - Minimal */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -31,14 +57,14 @@ html, body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--border-color);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-tertiary);
+  background: var(--border-strong);
 }
 
-/* Buttons */
+/* Buttons - Clean */
 button {
   cursor: pointer;
   border: none;
@@ -50,21 +76,27 @@ button {
 .btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 8px 16px;
-  background: var(--accent-color);
-  color: white;
-  border-radius: 8px;
+  padding: 10px 20px;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  border-radius: var(--radius-sm);
   font-weight: 500;
-  transition: background 0.2s;
+  font-size: var(--font-size-sm);
+  transition: opacity var(--duration-fast) var(--ease-default);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  opacity: 0.85;
+}
+
+.btn-primary:active {
+  opacity: 0.75;
 }
 
 .btn-primary:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
@@ -73,16 +105,17 @@ button {
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  background: var(--bg-secondary);
-  color: var(--text-primary);
+  background: transparent;
+  color: var(--text-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-weight: 500;
-  transition: background 0.2s;
+  transition: all var(--duration-fast) var(--ease-default);
 }
 
 .btn-secondary:hover {
-  background: var(--bg-tertiary);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .btn-danger {
@@ -90,46 +123,50 @@ button {
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  background: #ef4444;
-  color: white;
-  border-radius: 8px;
+  background: transparent;
+  color: var(--error-color);
+  border: 1px solid var(--error-color);
+  border-radius: var(--radius-sm);
   font-weight: 500;
+}
+
+.btn-danger:hover {
+  background: var(--tool-error-bg);
 }
 
 .btn-icon {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 12px;
-  color: var(--text-secondary);
-  border-radius: 6px;
-  transition: background 0.2s;
+  padding: 6px 10px;
+  color: var(--text-tertiary);
+  border-radius: var(--radius-sm);
+  transition: color var(--duration-fast) var(--ease-default);
 }
 
 .btn-icon:hover {
-  background: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .btn-icon.danger:hover {
-  background: #fef2f2;
-  color: #ef4444;
+  color: var(--error-color);
 }
 
-/* Inputs */
+/* Inputs - Minimal */
 input, textarea, select {
   font-family: inherit;
   font-size: inherit;
   color: var(--text-primary);
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 10px 12px;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--duration-fast) var(--ease-default);
 }
 
 input:focus, textarea:focus, select:focus {
-  border-color: var(--accent-color);
+  border-color: var(--text-primary);
 }
 
 textarea {
@@ -145,15 +182,16 @@ textarea {
   justify-content: center;
   height: 100%;
   gap: 16px;
+  color: var(--text-tertiary);
 }
 
 .loading-spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--border-color);
-  border-top-color: var(--accent-color);
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--text-primary);
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
@@ -161,25 +199,25 @@ textarea {
 }
 
 .spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--border-color);
-  border-top-color: var(--accent-color);
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--border-color);
+  border-top-color: var(--text-primary);
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
 .spinning {
-  animation: spin 1s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
 /* Tags */
 .tag {
   display: inline-block;
-  padding: 4px 8px;
+  padding: 3px 8px;
   background: var(--bg-secondary);
-  border-radius: 4px;
-  font-size: 12px;
+  border-radius: var(--radius-xs);
+  font-size: var(--font-size-xs);
   color: var(--text-secondary);
 }
 
@@ -198,6 +236,7 @@ textarea {
   display: block;
   margin-bottom: 6px;
   font-weight: 500;
+  font-size: var(--font-size-sm);
   color: var(--text-secondary);
 }
 
@@ -209,16 +248,16 @@ textarea {
 
 .form-actions {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   justify-content: flex-end;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 
 /* Toggle groups */
 .toggle-group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .toggle-group label {
@@ -227,42 +266,37 @@ textarea {
   justify-content: space-between;
   padding: 12px;
   background: var(--bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-}
-
-.toggle-group input[type="checkbox"] {
-  width: 40px;
-  height: 20px;
 }
 
 /* Status indicators */
 .status-indicator {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--text-tertiary);
+  background: var(--text-muted);
 }
 
 .status-indicator.running {
-  background: #22c55e;
+  background: var(--text-primary);
   animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+  50% { opacity: 0.4; }
 }
 
 .status-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--text-tertiary);
+  background: var(--text-muted);
 }
 
 .status-dot.running {
-  background: #22c55e;
+  background: var(--text-primary);
 }
 
 /* Empty states */
@@ -271,10 +305,166 @@ textarea {
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: var(--text-tertiary);
+  color: var(--text-muted);
 }
 
 .empty-hint {
-  color: var(--text-tertiary);
-  font-size: 13px;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ============================================
+   Animation System - Subtle
+   ============================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Animation Utility Classes */
+.animate-fadeIn {
+  animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp var(--duration-normal) var(--ease-out);
+}
+
+.animate-scaleIn {
+  animation: scaleIn var(--duration-normal) var(--ease-out);
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+}
+
+.typing-indicator span {
+  width: 4px;
+  height: 4px;
+  background: var(--text-tertiary);
+  border-radius: 50%;
+  animation: typingDot 1.2s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: 0s; }
+.typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typingDot {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 25%,
+    var(--bg-tertiary) 50%,
+    var(--bg-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-xs);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-text {
+  height: 14px;
+  margin-bottom: 8px;
+}
+
+.skeleton-text:last-child {
+  width: 60%;
+}
+
+/* Transitions */
+.transition-colors {
+  transition: color var(--duration-fast) var(--ease-default),
+              background-color var(--duration-fast) var(--ease-default);
+}
+
+.transition-opacity {
+  transition: opacity var(--duration-fast) var(--ease-default);
+}
+
+/* ============================================
+   Purple-Gray Gradient Animations
+   ============================================ */
+
+/* Gradient pulse for status indicators */
+@keyframes gradient-pulse {
+  0%, 100% {
+    opacity: 1;
+    background-position: 0% 50%;
+  }
+  50% {
+    opacity: 0.7;
+    background-position: 100% 50%;
+  }
+}
+
+/* Enhanced dot pulse with purple shadow */
+@keyframes dot-pulse-purple {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--accent-purple-muted);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 4px transparent;
+  }
 }

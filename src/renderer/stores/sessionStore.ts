@@ -34,7 +34,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   createSession: async (title?: string, projectPath?: string) => {
     set({ isLoading: true, error: null })
     try {
-      const session = await window.electronAPI.session.create(title)
+      const session = await window.electronAPI.session.create(title, projectPath)
       set((state) => ({
         sessions: [session, ...state.sessions],
         currentSession: session,

@@ -1,0 +1,95 @@
+/* Collapse Button - Clean toggle */
+
+.collapse-btn {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  opacity: 0.4;
+  transition:
+    opacity var(--duration-fast) var(--ease-default),
+    background var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default),
+    transform var(--duration-fast) var(--ease-default);
+  z-index: 10000;
+  -webkit-app-region: no-drag;
+}
+
+/* Sidebar - 按钮在右上角 */
+.sidebar .collapse-btn {
+  top: 14px;
+  right: 10px;
+}
+
+/* Inspector - 按钮在左上角，更靠上靠左 */
+.inspector .collapse-btn {
+  top: -2px;
+  left: 6px;
+}
+
+/* Show on parent hover - 更明显 */
+.sidebar:hover .collapse-btn,
+.inspector:hover .collapse-btn,
+.collapse-btn:hover {
+  opacity: 1;
+}
+
+/* Hover state */
+.collapse-btn:hover {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+/* Active/pressed state */
+.collapse-btn:active {
+  transform: scale(0.9);
+}
+
+/* Icon animation */
+.collapse-btn .icon {
+  transition: transform var(--duration-smooth) var(--ease-smooth);
+  will-change: transform;
+}
+
+/* Focus state for accessibility */
+.collapse-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+  opacity: 1;
+}
+
+/* ===== Collapsed States ===== */
+
+/* Inspector collapsed - 按钮居中 */
+.inspector.collapsed .collapse-btn {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 1 !important;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #6366f1;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+}
+
+.inspector.collapsed .collapse-btn:hover {
+  background: #4f46e5;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.inspector.collapsed .collapse-btn:active {
+  transform: translate(-50%, -50%) scale(0.9);
+}

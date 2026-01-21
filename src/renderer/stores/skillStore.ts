@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import type { Skill } from '@shared/types/database'
+import type { Skill, SkillCategory } from '@shared/types/database'
+import type { SkillPreset } from '@shared/skills/presets'
 
 interface SkillState {
   skills: Skill[]
@@ -13,6 +14,8 @@ interface SkillState {
   deleteSkill: (skillId: string) => Promise<void>
   selectSkill: (skillId: string | null) => void
   matchSkill: (input: string, files?: string[]) => Skill | null
+  addFromPreset: (preset: SkillPreset) => Promise<void>
+  toggleSkillStatus: (skillId: string) => Promise<void>
 }
 
 export const useSkillStore = create<SkillState>((set, get) => ({
@@ -84,5 +87,50 @@ export const useSkillStore = create<SkillState>((set, get) => ({
     }
 
     return null
+  },
+
+  addFromPreset: async (preset: SkillPreset) => {
+    set({ isLoading: true, error: null })
+    try {
+      const now = new Date().toISOString()
+      const skill: Partial<Skill> = {
+        id: `skill-${preset.id}-${Date.now()}`,
+        name: preset.name,
+        description: preset.description,
+        icon: preset.icon,
+        content: preset.content,
+        triggers: preset.triggers,
+        resources: {},
+        category: preset.category as SkillCategory,
+        status: 'active',
+        is_builtin: false,
+        created_at: now,
+        updated_at: now
+      }
+
+      await window.electronAPI.skill.save(skill)
+      await get().loadSkills()
+    } catch (error) {
+      set({ error: String(error), isLoading: false })
+    }
+  },
+
+  toggleSkillStatus: async (skillId: string) => {
+    const skill = get().skills.find((s) => s.id === skillId)
+    if (!skill) return
+
+    const newStatus = skill.status === 'active' ? 'disabled' : 'active'
+
+    set({ isLoading: true, error: null })
+    try {
+      await window.electronAPI.skill.save({
+        ...skill,
+        status: newStatus,
+        updated_at: new Date().toISOString()
+      })
+      await get().loadSkills()
+    } catch (error) {
+      set({ error: String(error), isLoading: false })
+    }
   }
 }))

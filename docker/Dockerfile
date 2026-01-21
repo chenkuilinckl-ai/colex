@@ -34,8 +34,8 @@ RUN pip3 install --no-cache-dir \
     xlsxwriter \
     Pillow
 
-# Install OpenCode CLI
-RUN npm install -g @opencode-ai/cli
+# Install OpenCode CLI (provides the 'opencode' command)
+RUN npm install -g opencode-ai
 
 # Create workspace and output directories
 WORKDIR /workspace

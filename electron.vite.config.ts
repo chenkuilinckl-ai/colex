@@ -12,6 +12,7 @@ export default defineConfig({
       }
     },
     build: {
+      outDir: 'dist/main',
       rollupOptions: {
         input: {
           index: resolve(__dirname, 'src/main/index.ts')
@@ -22,6 +23,7 @@ export default defineConfig({
   preload: {
     plugins: [externalizeDepsPlugin()],
     build: {
+      outDir: 'dist/preload',
       rollupOptions: {
         input: {
           index: resolve(__dirname, 'src/main/preload.ts')
@@ -39,6 +41,7 @@ export default defineConfig({
     },
     root: resolve(__dirname, 'src/renderer'),
     build: {
+      outDir: resolve(__dirname, 'dist/renderer'),
       rollupOptions: {
         input: {
           index: resolve(__dirname, 'src/renderer/index.html')

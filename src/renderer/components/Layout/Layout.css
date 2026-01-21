@@ -1,7 +1,30 @@
+/* ============================================
+   Layout - WiseLaw Design System
+   ============================================ */
+
 .layout {
   display: flex;
   height: 100%;
-  background: var(--bg-primary);
+  background: var(--bg-base);
+  overflow: visible;
+}
+
+/* Global window drag region */
+.layout::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  -webkit-app-region: drag;
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+/* Ensure buttons and interactive elements are not draggable */
+button, input, textarea, select, a, [data-no-drag], .collapse-btn {
+  -webkit-app-region: no-drag;
 }
 
 .main-panel {
@@ -9,6 +32,46 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-left: 1px solid var(--border-color);
-  border-right: 1px solid var(--border-color);
+  background: var(--bg-base);
+  transition: width var(--duration-normal) var(--ease-default),
+              flex var(--duration-normal) var(--ease-default);
+}
+
+/* Preview Mode Layout */
+.layout.preview-mode .sidebar {
+  width: 60px;
+  min-width: 60px;
+}
+
+.layout.preview-mode .sidebar .sidebar-header .logo-text,
+.layout.preview-mode .sidebar .sidebar-content,
+.layout.preview-mode .sidebar .sidebar-footer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.layout.preview-mode .sidebar .sidebar-header {
+  justify-content: center;
+  padding: 16px 12px;
+}
+
+.layout.preview-mode .main-panel {
+  flex: none;
+  width: 380px;
+  min-width: 380px;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.layout.preview-mode .file-preview {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
 }
